@@ -1,0 +1,566 @@
+{
+  "ch01": {
+    "chapter": 1,
+    "output": "Eligible 08:12; logical outputs 1",
+    "institutions": [
+      "Mercia Domestic Bank",
+      "Severn Cross-Border Group",
+      "Veridian Digital Bank"
+    ]
+  },
+  "ch02": {
+    "chapter": 2,
+    "interval": [
+      "2026-03-12T00:00:00+00:00",
+      "2026-03-13T00:00:00+00:00"
+    ],
+    "classification": {
+      "included": [
+        "r_start",
+        "r_mid"
+      ],
+      "excluded_before": [
+        "r_before"
+      ],
+      "excluded_at_or_after_end": [
+        "r_end"
+      ]
+    }
+  },
+  "ch03": {
+    "chapter": 3,
+    "topo_order": [
+      "balances",
+      "curves",
+      "risk_join",
+      "publish"
+    ],
+    "cpm": {
+      "balances": {
+        "duration": 5,
+        "ES": 0,
+        "EF": 5,
+        "LS": 6,
+        "LF": 11,
+        "float": 6,
+        "critical": false
+      },
+      "curves": {
+        "duration": 12,
+        "ES": 0,
+        "EF": 12,
+        "LS": -1,
+        "LF": 11,
+        "float": -1,
+        "critical": true
+      },
+      "risk_join": {
+        "duration": 5,
+        "ES": 12,
+        "EF": 17,
+        "LS": 11,
+        "LF": 16,
+        "float": -1,
+        "critical": true
+      },
+      "publish": {
+        "duration": 2,
+        "ES": 17,
+        "EF": 19,
+        "LS": 16,
+        "LF": 18,
+        "float": -1,
+        "critical": true
+      }
+    },
+    "single_worker": [
+      {
+        "task_id": "balances",
+        "start": 0,
+        "end": 5,
+        "duration": 5
+      },
+      {
+        "task_id": "curves",
+        "start": 5,
+        "end": 17,
+        "duration": 12
+      },
+      {
+        "task_id": "risk_join",
+        "start": 17,
+        "end": 22,
+        "duration": 5
+      },
+      {
+        "task_id": "publish",
+        "start": 22,
+        "end": 24,
+        "duration": 2
+      }
+    ],
+    "detected_cycle": [
+      "balances",
+      "publish",
+      "risk_join",
+      "balances"
+    ]
+  },
+  "ch04": {
+    "chapter": 4,
+    "rev1_key": "daily-risk-close:MERCIA-UK:2026-03-12:rev1",
+    "rev2_key": "daily-risk-close:MERCIA-UK:2026-03-12:rev2",
+    "hash_v1": "768402bac32321f6",
+    "hash_v2": "20e9d04f5e08f53d"
+  },
+  "ch05": {
+    "chapter": 5,
+    "expert_case_0011_escalation": {
+      "curve_certified_min": 12,
+      "trusted_completion_min": 19,
+      "last_feasible_start_min": 11,
+      "deadline_min": 18,
+      "slack_min": -1,
+      "deadline_breached": true
+    }
+  },
+  "ch06": {
+    "chapter": 6,
+    "valid_preview": true,
+    "cross_entity_denied": true,
+    "denial_msg": "Denied: legal_entity 'FOREIGN-ENT' is outside authorised scope for 'daily-risk-close' (allowed: ['MERCIA-UK', 'SEVERN-LDN', 'SEVERN-SG']). Submit through the entity-scoped template or request cross-entity approval from the legal-entity controller.",
+    "preview_expired_on_bump": true
+  },
+  "ch07": {
+    "chapter": 7,
+    "spring_gap_status": "nonexistent_gap",
+    "autumn_fold_status": "ambiguous_fold",
+    "veridian_15m_slots": {
+      "spring": 92,
+      "normal": 96,
+      "autumn": 100
+    }
+  },
+  "ch08": {
+    "chapter": 8,
+    "cancelled_to_published_blocked": true
+  },
+  "ch09": {
+    "chapter": 9,
+    "total_cases": 124,
+    "admissible": 46,
+    "blocked": 78,
+    "assertion_checks": 134,
+    "gate_evaluations": 267,
+    "breakdown": {
+      "certified_current": 30,
+      "holiday_carry_valid": 16,
+      "stale_friday_redelivery": 14,
+      "timely_unapproved": 23,
+      "missing_partition_watermark_ahead": 41
+    }
+  },
+  "ch10": {
+    "chapter": 10,
+    "cases": 17,
+    "submissions": 73,
+    "null_rows_created_by_flawed_ddl": 2,
+    "migration_report": {
+      "total_old": 3,
+      "quarantined_invalid": 2,
+      "migrated_valid": 1
+    },
+    "hardened_statuses": [
+      "created",
+      "replay",
+      "conflict"
+    ]
+  },
+  "ch11": {
+    "chapter": 11,
+    "replay_first": {
+      "mean_service_min": 5.0,
+      "mean_wait_min": 2.5,
+      "deadline_misses": 1,
+      "close_finish_min": 10.0,
+      "close_lateness_min": 4.0
+    },
+    "close_first": {
+      "mean_service_min": 5.0,
+      "mean_wait_min": 2.5,
+      "deadline_misses": 0,
+      "close_finish_min": 5.0,
+      "close_lateness_min": 0.0
+    }
+  },
+  "ch12": {
+    "chapter": 12,
+    "cleanup_masks_failure": true,
+    "publish_blocked": "Blocked: predecessor=curves status=failed entity=MERCIA-UK interval=2026-03-12 current_version=v0 next_event=await_certified_publication(curves)",
+    "recompute_only": [
+      "curves",
+      "risk_join",
+      "publish"
+    ]
+  },
+  "ch13": {
+    "chapter": 13,
+    "worker_a_fence": 41,
+    "worker_b_fence": 42,
+    "worker_a_commit_ok": false,
+    "worker_a_message": "STALE_FENCE_REJECTED: worker=worker-A presented fence=41 < active_fence=42",
+    "worker_b_commit_ok": true,
+    "worker_b_message": "COMMIT_ACCEPTED: worker=worker-B fence=42 digest=certified-output-B",
+    "final_committed": [
+      42,
+      "worker-B",
+      "certified-output-B"
+    ]
+  },
+  "ch14": {
+    "chapter": 14,
+    "nested_3x3x3_calls": 27,
+    "retryable_classes": [
+      "transient_transport"
+    ],
+    "non_retryable_classes": [
+      "malformed_input",
+      "deterministic_validation",
+      "revoked_permission",
+      "unknown_commit"
+    ]
+  },
+  "ch15": {
+    "chapter": 15,
+    "lost_ack_triggered": true,
+    "recovered": {
+      "outcome": "reconciled_existing_receipt",
+      "receipt_id": "rcpt-7ee577aee180",
+      "visible_version": 1,
+      "new_execution_attempt_created": false
+    },
+    "remote_deliveries": [
+      "applied_once",
+      "destination_dedupe_replay",
+      "reconciled_via_destination_ledger_after_cache_expiry"
+    ]
+  },
+  "ch16": {
+    "chapter": 16,
+    "admitted_count": 6,
+    "downstream_jobs": 24,
+    "replay_cap": 2
+  },
+  "ch17": {
+    "chapter": 17,
+    "large_fanout_preflight": {
+      "status": "WAITING_APPROVAL",
+      "intent": "backfill",
+      "plain_message": "Approval required via treasury_change_board_backfill_approval (40 fan-out jobs, 120.0 CPU-min).",
+      "preview": {
+        "preview_id": "prev-12945528feb8",
+        "catalogue_digest": "2f0d686dc7254b8d",
+        "date_count": 10,
+        "estimated_fanout_jobs": 40,
+        "estimated_cpu_minutes": 120.0,
+        "requires_approval": true
+      }
+    },
+    "denied_preflight": {
+      "status": "DENIED",
+      "plain_message": "Denied: legal_entity 'UNKNOWN-ENT' is outside authorised scope for 'daily-risk-close' (allowed: ['MERCIA-UK', 'SEVERN-LDN', 'SEVERN-SG']). Submit through the entity-scoped template or request cross-entity approval from the legal-entity controller.",
+      "preview": null
+    }
+  },
+  "ch18": {
+    "chapter": 18,
+    "admit_ok": true,
+    "expired_at_exec": true,
+    "broad_range_blocked": true
+  },
+  "ch19": {
+    "chapter": 19,
+    "normal_day": {
+      "scheduled_total": 20,
+      "published_count": 20,
+      "censored_unfinished_count": 0,
+      "on_time_count": 20,
+      "deadline_misses_incl_unfinished": 0,
+      "on_time_rate_pct": 100.0,
+      "p50_completed_only_min": 4.2,
+      "p95_completed_only_min": 15.5,
+      "p95_censored_aware_min": 15.5
+    },
+    "outage_day": {
+      "scheduled_total": 20,
+      "published_count": 16,
+      "censored_unfinished_count": 4,
+      "on_time_count": 16,
+      "deadline_misses_incl_unfinished": 4,
+      "on_time_rate_pct": 80.0,
+      "p50_completed_only_min": 4.2,
+      "p95_completed_only_min": 4.2,
+      "p95_censored_aware_min": "CENSORED_INFINITE"
+    }
+  },
+  "ch20": {
+    "chapter": 20,
+    "policies": {
+      "fifo": {
+        "close_misses": 4,
+        "oldest_wait": {
+          "backfill": 20.0,
+          "close": 32.0
+        },
+        "cost_per_on_time": 246.67,
+        "total_cost": 1480.0
+      },
+      "edf": {
+        "close_misses": 2,
+        "oldest_wait": {
+          "backfill": 32.0,
+          "close": 12.0
+        },
+        "cost_per_on_time": 122.5,
+        "total_cost": 980.0
+      },
+      "protected_quota": {
+        "close_misses": 0,
+        "oldest_wait": {
+          "backfill": 56.0,
+          "close": 9.0
+        },
+        "cost_per_on_time": 48.0,
+        "total_cost": 480.0
+      }
+    }
+  },
+  "ch21": {
+    "chapter": 21,
+    "retrieved_docs": [
+      "POL-UK-2026-V3",
+      "RPT-2026-03-12"
+    ],
+    "ambiguous_decision": "ABSTAIN_INCOMPLETE_SPECIFICATION",
+    "timeout_decision": "REQUIRE_READ_ONLY_RECEIPT_QUERY"
+  },
+  "ch22": {
+    "chapter": 22,
+    "race1_cancel_won": true,
+    "race1_stale_blocked": true,
+    "race2_pub_won": true,
+    "race2_cancel_rejected": true
+  },
+  "ch23": {
+    "chapter": 23,
+    "first_sent": true,
+    "duplicate_suppressed": true,
+    "still_blocked": [
+      "severn_ldn",
+      "veridian_eod"
+    ]
+  },
+  "ch24": {
+    "chapter": 24,
+    "mapped_concepts": 6,
+    "k8s_collision": {
+      "cronjob_a_allows_launch": true,
+      "cronjob_b_allows_launch": true,
+      "k8s_prevents_cross_cronjob_collision": false,
+      "required_guard": "Authoritative database UNIQUE(logical_key, approved_revision) + sink fencing token",
+      "schedules": [
+        {
+          "name": "mercia-close-scheduled",
+          "concurrencyPolicy": "Forbid",
+          "target_key": "close:MERCIA:2026-03-12:rev1"
+        },
+        {
+          "name": "mercia-close-selfservice-replay",
+          "concurrencyPolicy": "Forbid",
+          "target_key": "close:MERCIA:2026-03-12:rev1"
+        }
+      ]
+    }
+  },
+  "ch25": {
+    "chapter": 25,
+    "projection": {
+      "run-good": {
+        "requester": "alice (analyst)",
+        "approver": "bob (controller)",
+        "policy_versions": [
+          "pol-3.0"
+        ],
+        "receipt": "rcpt-001",
+        "notifications": [
+          "msg-001"
+        ],
+        "duplicate_notifications": 1,
+        "template_changed_mid_run": false,
+        "disposition": "VERIFIED_PUBLISHED"
+      },
+      "run-missing-rcpt": {
+        "requester": "alice (analyst)",
+        "approver": "bob (controller)",
+        "policy_versions": [
+          "pol-3.0"
+        ],
+        "receipt": null,
+        "notifications": [],
+        "duplicate_notifications": 0,
+        "template_changed_mid_run": false,
+        "disposition": "HELD_UNSUPPORTED_EFFECT"
+      }
+    }
+  },
+  "ch26": {
+    "chapter": 26,
+    "fold0_london": "2026-10-25T01:30:00+01:00",
+    "fold1_london": "2026-10-25T01:30:00+00:00",
+    "fold0_utc": "00:30 UTC",
+    "fold1_utc": "01:30 UTC",
+    "fold0_kolkata": "06:00 IST",
+    "fold1_kolkata": "07:00 IST",
+    "london_day_hours": 25.0,
+    "veridian_15m_slots": 100
+  },
+  "ch27": {
+    "chapter": 27,
+    "synchronised": {
+      "mode": "synchronised",
+      "seed": 20261214,
+      "initial_jobs": 30,
+      "total_calls": 150,
+      "peak_5s_concurrency": 30,
+      "peak_retry_wave_5s": 30,
+      "succeeded_jobs": 30,
+      "starved_or_dropped_jobs": 0,
+      "budget_exhausted_drops": 0,
+      "recovery_time_sec": 65.0
+    },
+    "bounded_jitter": {
+      "mode": "bounded_jitter",
+      "seed": 20261214,
+      "initial_jobs": 30,
+      "total_calls": 150,
+      "peak_5s_concurrency": 71,
+      "peak_retry_wave_5s": 20,
+      "succeeded_jobs": 5,
+      "starved_or_dropped_jobs": 25,
+      "budget_exhausted_drops": 0,
+      "recovery_time_sec": 51.42
+    },
+    "central_budget": {
+      "mode": "central_budget",
+      "seed": 20261214,
+      "initial_jobs": 30,
+      "total_calls": 60,
+      "peak_5s_concurrency": 55,
+      "peak_retry_wave_5s": 5,
+      "succeeded_jobs": 0,
+      "starved_or_dropped_jobs": 30,
+      "budget_exhausted_drops": 30,
+      "recovery_time_sec": 0.0
+    }
+  },
+  "ch28": {
+    "chapter": 28,
+    "with_independent_reviewer": {
+      "mode": "manual_fallback_governed",
+      "status": "APPROVED_MANUAL_RELEASE",
+      "override_actor": "op-backup-1",
+      "independent_reviewer": "rev-indep-2",
+      "catalogue_version": "2026.12.1",
+      "logical_key": "close:MERCIA:2026-03-12:rev1",
+      "reconcile_on_service_return": true
+    },
+    "without_qualified_reviewer": {
+      "mode": "manual_fallback",
+      "status": "HOLD_AND_ESCALATE",
+      "reason": "No independent qualified backup reviewer available; do not self-approve release.",
+      "logical_key": "close:MERCIA:2026-03-12:rev1"
+    }
+  },
+  "ch29": {
+    "chapter": 29,
+    "crash_matrix": {
+      "crash_after_claim_before_compute": {
+        "durable_lease_expired": true,
+        "durable_receipt_exists": false,
+        "recovery_action": "reclaim_with_fence_increment_and_execute",
+        "visible_outputs": 1,
+        "attempts_recorded": 2
+      },
+      "crash_after_compute_before_commit": {
+        "durable_lease_expired": true,
+        "durable_receipt_exists": false,
+        "recovery_action": "discard_uncommitted_temp_artifact_recompute_new_fence",
+        "visible_outputs": 1,
+        "attempts_recorded": 2
+      },
+      "crash_after_commit_before_ack": {
+        "durable_lease_expired": false,
+        "durable_receipt_exists": true,
+        "recovery_action": "reconcile_existing_receipt_without_second_execution",
+        "visible_outputs": 1,
+        "attempts_recorded": 1
+      },
+      "crash_after_ack": {
+        "durable_lease_expired": false,
+        "durable_receipt_exists": true,
+        "recovery_action": "noop_already_terminal_published",
+        "visible_outputs": 1,
+        "attempts_recorded": 1
+      }
+    }
+  },
+  "ch30": {
+    "chapter": 30,
+    "total_requests_accounted": 5,
+    "requests": [
+      {
+        "req": "REQ-01",
+        "kind": "scheduled_close",
+        "key": "close:SEVERN:2026-10-26:rev1",
+        "disposition": "SUPERSEDED_BY_REV2"
+      },
+      {
+        "req": "REQ-02",
+        "kind": "duplicate_submit",
+        "key": "close:SEVERN:2026-10-26:rev1",
+        "disposition": "MERGED_TO_REQ01_RECEIPT"
+      },
+      {
+        "req": "REQ-03",
+        "kind": "authorised_correction_during_active_run",
+        "key": "close:SEVERN:2026-10-26:rev2",
+        "disposition": "PUBLISHED_CURRENT_VERSION_2"
+      },
+      {
+        "req": "REQ-04",
+        "kind": "out_of_scope_backfill",
+        "key": "close:MERCIA:2026-09-01..2026-10-25",
+        "disposition": "REJECTED_REQUIRES_SCOPED_APPROVAL"
+      },
+      {
+        "req": "REQ-05",
+        "kind": "holiday_shifted_sg_run",
+        "key": "close:SEVERN-SG:2026-10-26:rev1",
+        "disposition": "PUBLISHED_CURRENT_VERSION_1"
+      }
+    ],
+    "current_visible_per_reporting_key": {
+      "close:SEVERN:2026-10-26": {
+        "version": 2,
+        "receipt": "rcpt-95342dce58"
+      },
+      "close:SEVERN-SG:2026-10-26": {
+        "version": 1,
+        "receipt": "rcpt-c0a9c932fb"
+      }
+    },
+    "duplicate_effects": 0,
+    "wrong_period_publications": 0,
+    "bounded_recovery_plan": "Reserve 1 of 2 remaining workers strictly for close; defer non-close replays until 09:00 UTC."
+  }
+}

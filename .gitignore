@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.DS_Store
+build/
+chapters/
+exams/
+assessor/
+diagrams/
+assets/
+progress.txt
+book.md
+pages.json
